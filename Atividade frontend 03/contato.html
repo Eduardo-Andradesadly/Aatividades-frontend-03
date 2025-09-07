@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>UNES - Contato</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      margin:0;
+      background:url("imagens/fundo.png") no-repeat center top fixed;
+      background-size:cover;
+    }
+    .container{
+      width:900px; margin:24px auto;
+      background:rgba(255,255,255,.96);
+      padding:24px; border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+    }
+    header{display:flex;justify-content:space-between;align-items:center}
+    nav a{
+      margin-left:16px; text-decoration:none; color:#0a4a8a; font-weight:bold;
+    }
+    nav a:hover{ text-decoration:underline; }
+    h2{ color:#0a4a8a; margin-top:8px; }
+    hr{ border:none; border-top:1px solid #d9e2ef; margin:16px 0 24px }
+
+    form label{ display:block; margin:10px 0 6px; font-weight:bold }
+    form input, form textarea, form select{
+      width:100%; padding:10px; border:1px solid #cdd6e1; border-radius:8px; font-size:14px;
+      box-sizing:border-box;
+    }
+    form textarea{ resize:vertical; min-height:120px }
+    .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .row > div{ display:flex; flex-direction:column }
+    .actions{ margin-top:14px; display:flex; gap:10px }
+    .btn{
+      padding:10px 16px; border:none; border-radius:8px; cursor:pointer; font-weight:bold;
+    }
+    .btn-primary{ background:#0a4a8a; color:#fff }
+    .btn-primary:hover{ background:#0d63b8 }
+    .btn-ghost{ background:#eef4fb }
+    footer{ text-align:center; color:#555; margin-top:28px }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="./imagens/logo.png.png" alt="Logo UNES" height="56">
+      <nav>
+        <a href="quem-somos.html">Home</a>
+        <a href="quem-somos.html">Quem somos</a>
+        <a href="contato.html"><strong>Contato</strong></a>
+      </nav>
+    </header>
+
+    <hr>
+
+    <h2>Entre em contato</h2>
+    <p>Preencha o formulário abaixo e nossa equipe retornará o mais breve possível.</p>
+
+    <!-- OBS: ajuste o action para seu backend ou use mailto: se quiser abrir o e-mail -->
+    <form action="#" method="post" autocomplete="on">
+      <div class="row">
+        <div>
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+        </div>
+        <div>
+          <label for="email">Seu e-mail</label>
+          <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="telefone">Telefone (opcional)</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" pattern="\\(\\d{2}\\) \\d{5}-\\d{4}">
+        </div>
+        <div>
+          <label for="assunto">Assunto</label>
+          <input type="text" id="assunto" name="assunto" placeholder="Ex.: Informações sobre cursos" required>
+        </div>
+      </div>
+
+      <label for="tipo">Tipo de contato</label>
+      <select id="tipo" name="tipo">
+        <option value="duvida">Dúvida</option>
+        <option value="elogio">Elogio</option>
+        <option value="sugestao">Sugestão</option>
+        <option value="reclamacao">Reclamação</option>
+      </select>
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" name="mensagem" placeholder="Descreva sua mensagem..." required></textarea>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <button type="reset" class="btn btn-ghost">Limpar</button>
+      </div>
+    </form>
+
+    <footer>
+      <p>Todos os direitos reservados — UNES Universidade</p>
+    </footer>
+  </div>
+</body>
+</html>
